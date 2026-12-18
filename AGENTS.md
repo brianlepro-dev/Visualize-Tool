@@ -19,11 +19,11 @@ For lesson generation, follow [SKILL.md](SKILL.md). For repository changes, use 
 | Diagram layout, motion or gestures | `src/engines/diagram/` | `node --test src/engines/diagram/*.test.ts src/studio/engine-c.test.ts` |
 | Change how agents choose a view | `SKILL.md`, `agents/openai.yaml`, `src/studio/router.mjs`, [selection prompts](evals/agent-selection.md) | `node --test src/studio/router.test.mjs scripts/new-studio.test.mjs src/mcp/server.test.mjs` |
 | Change a field or the player | `src/contracts/`, `src/compiler/studio-page.mjs`, `src/runtime/`, `src/studio/director.css`, `src/studio/presentation.css` | `node --test src/studio/director.test.mjs scripts/check-studio.test.mjs`, `pnpm check:studio` for browser checks including [phone layouts](scripts/lib/check-presentation.mjs) |
-| Evidence, validation and review | `src/evidence/`, `src/validation/`, `src/review/`, [reviewers](trust/README.md) | `node --test scripts/evidence.test.mjs scripts/trust.test.mjs scripts/studio-review.test.mjs` |
+| Evidence, validation and review | `src/evidence/`, `src/validation/`, `src/review/`, [reviewers](trust/README.md) | `node --test scripts/trust.test.mjs scripts/studio-review.test.mjs` |
 | Add reference cases | [Domain guide](domains/README.md) | `node --test scripts/trust.test.mjs scripts/foundation.test.mjs` |
 | Integrate an agent or change imports | [Node API and compatibility](docs/FOUNDATION.md) | `node --test scripts/foundation.test.mjs scripts/engine-boundaries.test.mjs` |
-| Inspect lessons or add an agent tool | [MCP contract](docs/MCP.md), `src/mcp/`, `src/sdk/catalog.mjs`, `src/review/status.mjs` | `node --test src/mcp/server.test.mjs src/sdk/catalog.test.mjs scripts/evidence.test.mjs scripts/engine-boundaries.test.mjs` |
-| Maintain older projects | `scripts/legacy/`, [examples](examples/legacy/README.md) | `pnpm verify`, `pnpm check:drawing` |
+| Inspect lessons or add an agent tool | [MCP contract](docs/MCP.md), `src/mcp/`, `src/sdk/catalog.mjs`, `src/review/status.mjs` | `node --test src/mcp/server.test.mjs src/sdk/catalog.test.mjs scripts/engine-boundaries.test.mjs` |
+| Maintain older projects | `scripts/legacy/`, [examples](examples/legacy/README.md) | `pnpm verify` |
 
 ## Keep dependencies predictable
 
@@ -37,5 +37,5 @@ For lesson generation, follow [SKILL.md](SKILL.md). For repository changes, use 
 
 - Run the focused checks above. For a bug fix, show that the regression test fails before the fix and passes afterward.
 - For shared code changes run `pnpm test`, `pnpm typecheck`, `pnpm check:reproducible` and `pnpm check:studio`. For visual changes, [compare the same lesson before and after](docs/FOUNDATION.md#check-a-migration) and explain any differences.
-- Preserve old receipts and reviews. Changed HTML needs fresh verification before publication. Never update a digest just to pass a test.
-- Report what changed, which checks ran and any gaps. See [CI](.github/workflows/ci.yml) for the full release checks.
+- Preserve old receipts and reviews. Changed HTML needs fresh verification. Never update a digest just to pass a test.
+- Report what changed, which checks ran and any gaps.
