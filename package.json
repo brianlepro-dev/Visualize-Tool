@@ -1,0 +1,56 @@
+{
+  "name": "visualize",
+  "description": "Private, local-only copy of the Visualize agent skill. No publishing.",
+  "version": "4.0.0",
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "claude-code",
+    "visualization",
+    "explainer",
+    "education",
+    "3d",
+    "svg",
+    "animation"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\" \"src/**/*.test.mjs\" \"examples/**/*.test.ts\" \"examples/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "mcp": "node scripts/mcp-server.mjs",
+    "inspect": "node scripts/inspect-lesson.mjs",
+    "verify": "node scripts/verify.mjs",
+    "shoot": "node scripts/shoot.mjs",
+    "verify:controls": "node scripts/verify.mjs --controls --quick",
+    "export:svg": "node scripts/export-svg.mjs",
+    "export:drawing-svg": "node scripts/export-drawing-svg.mjs",
+    "check:embed": "node scripts/check-embed.mjs",
+    "new-scene": "node scripts/new-scene.mjs",
+    "new-studio": "node scripts/new-studio.mjs",
+    "studio-voice": "node scripts/studio-voice.mjs",
+    "studio-review": "node scripts/studio-review.mjs",
+    "check:studio": "node examples/turbofan-studio/build.mjs --mode interactive --out dist/qa/turbofan-studio.html && node scripts/check-studio.mjs dist/qa/turbofan-studio.html --evidence && node examples/venturi-atomizer/build.mjs && node scripts/check-studio.mjs dist/venturi-atomizer.html && node examples/lru-studio/build.mjs --mode studio --out dist/qa/lru-studio.html && node scripts/check-studio.mjs dist/qa/lru-studio.html --evidence",
+    "check:reproducible": "node scripts/check-reproducible.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.187.0",
+    "esbuild": "^0.28.2",
+    "kokoro-js": "1.2.1",
+    "puppeteer-core": "^25.19.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "three": "0.187.0"
+  }
+}
