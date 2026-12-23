@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-21T04:53:17.470Z",
+  "endedAt": "2026-12-23T10:02:34.371Z",
+  "durationMs": 478501,
+  "intervals": [
+    [
+      "2026-12-21T04:53:17.470Z",
+      "2026-12-21T04:53:27.173Z"
+    ],
+    [
+      "2026-12-23T09:54:45.573Z",
+      "2026-12-23T10:02:34.371Z"
+    ]
+  ],
+  "models": [],
+  "totalTokens": null,
+  "estimatedUsd": null,
+  "scope": "Recorded model calls in active intervals only. Standard short-context API equivalent, excluding tools and local speech. Actual charges unavailable.",
+  "pricing": "https://developers.openai.com/api/docs/pricing",
+  "rateDate": "2026-12-12",
+  "artifactSha256": "7bb2a3a9c18b133dc6e025097a03a246b5af08635ea670b5752b785432bbb78e"
+}
